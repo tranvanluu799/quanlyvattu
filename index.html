@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quản Lý Vật Tư Trực Tuyến 2026 — ĐSX Trần Văn Lưu</title>
+    <title id="page-doc-title">Quản Lý Vật Tư Trực Tuyến 2026 — ĐSX Trần Văn Lưu</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <style>
@@ -183,9 +183,9 @@
     <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-emerald-900 via-teal-800 to-slate-900">
         <div class="bg-white p-8 rounded-xl shadow-2xl max-w-md w-full border border-slate-200">
             <div class="text-center mb-6">
-                <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">CÔNG TY TNHH MTV CAO SU DẦU TIẾNG</div>
-                <div class="text-sm font-semibold text-slate-600">ĐỘI SẢN XUẤT TRẦN VĂN LƯU</div>
-                <h2 class="text-2xl font-bold text-slate-800 mt-3">Hệ Thống Quản Lý Vật Tư 2026</h2>
+                <div id="login-parent-unit-text" class="text-xs font-bold uppercase tracking-wider text-emerald-700">CÔNG TY TNHH MTV CAO SU DẦU TIẾNG</div>
+                <div id="login-unit-text" class="text-sm font-semibold text-slate-600">ĐỘI SẢN XUẤT TRẦN VĂN LƯU</div>
+                <h2 id="login-title-text" class="text-2xl font-bold text-slate-800 mt-3">Hệ Thống Quản Lý Vật Tư 2026</h2>
                 <div id="login-net-status" class="mt-2 inline-block text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600"></div>
                 <div class="mt-2 text-[11px] text-emerald-800 bg-emerald-50 border border-emerald-200 rounded px-2.5 py-1 break-all">
                     🔗 Link Sheet đã gắn sẵn: <span class="font-mono font-semibold">https://script.google.com/macros/s/AKfycbylDDD04wIe5dGEgSzO6PrnjuUPm7G4gma4kCeYLINOCyEOw6jvuEgRf3G-PwWYB2SZ/exec</span>
@@ -249,11 +249,53 @@
                 <span class="bg-white text-emerald-800 font-extrabold px-2 py-0.5 rounded text-sm">XLS</span>
                 <div>
                     <div class="font-bold text-sm sm:text-base leading-tight flex items-center gap-2 flex-wrap">
-                        <span>QUẢN LÝ VẬT TƯ TRỰC TUYẾN 2026 — ĐSX TRẦN VĂN LƯU</span>
+                        <span id="app-header-title-text">QUẢN LÝ VẬT TƯ TRỰC TUYẾN 2026 — ĐSX TRẦN VĂN LƯU</span>
                         <span id="low-stock-header-badge" onclick="openLowStockModal()" title="Xem danh sách vật tư tồn kho thấp" class="hidden cursor-pointer bg-amber-400 text-slate-950 text-[11px] font-extrabold px-2 py-0.5 rounded-full">⚠ Tồn thấp: 0</span>
                     </div>
                     <div class="text-[11px] sm:text-xs text-emerald-200 hidden sm:block">Offline & Online • Tồn Đầu • Nhập • Xuất • Phiếu • Thẻ Kho • Báo Cáo XNT</div>
                 </div>
+            </div>
+
+            <div id="org-header-customizer" class="flex flex-wrap items-center gap-1.5 bg-emerald-950/60 border border-emerald-400/40 rounded-lg px-2 py-1 text-xs no-print">
+                <label class="flex items-center gap-1 text-emerald-100">
+                    <span class="font-semibold whitespace-nowrap">Đơn vị chủ quản:</span>
+                    <input type="text" id="cfg-parent-unit" placeholder="CÔNG TY TNHH MTV CAO SU DẦU TIẾNG"
+                        oninput="onOrgConfigInput()"
+                        class="w-44 sm:w-56 px-2 py-0.5 rounded bg-white text-slate-900 font-medium border border-emerald-300 focus:outline-none focus:ring-2 focus:ring-amber-300 text-xs">
+                </label>
+                <label class="flex items-center gap-1 text-emerald-100">
+                    <span class="font-semibold whitespace-nowrap">Tên đơn vị:</span>
+                    <input type="text" id="cfg-unit-name" placeholder="Đội sản xuất Trần Văn Lưu"
+                        oninput="onOrgConfigInput()"
+                        class="w-36 sm:w-48 px-2 py-0.5 rounded bg-white text-slate-900 font-medium border border-emerald-300 focus:outline-none focus:ring-2 focus:ring-amber-300 text-xs">
+                </label>
+                <button type="button" id="btn-save-org-config" onclick="saveOrgConfigFromUI(true)"
+                    class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-2.5 py-0.5 rounded shadow-sm transition cursor-pointer whitespace-nowrap">
+                    💾 Lưu cấu hình
+                </button>
+                <span id="org-config-status" class="text-[11px] text-emerald-200 hidden"></span>
+            </div>
+
+            <div id="year-title-customizer" class="flex items-center gap-1.5 bg-emerald-950/60 border border-amber-300/40 rounded-lg px-2 py-1 text-xs no-print">
+                <label class="flex items-center gap-1 text-amber-200 font-semibold whitespace-nowrap">
+                    <span>📅 Năm tiêu đề:</span>
+                    <select id="cfg-title-year-select" onchange="onTitleYearSelectChange(this.value)"
+                        class="px-1.5 py-0.5 rounded bg-white text-slate-900 font-bold border border-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-300 text-xs cursor-pointer">
+                        <option value="2024">2024</option>
+                        <option value="2025">2025</option>
+                        <option value="2026" selected>2026</option>
+                        <option value="2027">2027</option>
+                        <option value="2028">2028</option>
+                        <option value="custom">Tùy chỉnh...</option>
+                    </select>
+                    <input type="number" id="cfg-title-year-custom" min="2000" max="2099" step="1" placeholder="YYYY"
+                        oninput="onTitleYearCustomInput(this.value)"
+                        class="hidden w-20 px-1.5 py-0.5 rounded bg-white text-slate-900 font-bold border border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-300 text-xs text-center">
+                </label>
+                <button type="button" onclick="applyTitleYearFromUI()"
+                    class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-2 py-0.5 rounded shadow-sm transition cursor-pointer whitespace-nowrap">
+                    Đổi tiêu đề
+                </button>
             </div>
 
             <div class="flex items-center gap-1.5 flex-wrap w-full sm:w-auto">
@@ -359,7 +401,7 @@
             <div id="tab-xnt" class="sheet-view space-y-3">
                 <div class="flex flex-wrap justify-between items-end gap-4 border-b pb-3">
                     <div>
-                        <div class="text-xs font-bold text-slate-500 uppercase">Tên đơn vị: ĐỘI SẢN XUẤT TRẦN VĂN LƯU | Phân hệ: Số xuất/nhập đuôi VT</div>
+                        <div class="text-xs font-bold text-slate-500 uppercase">Tên đơn vị: <span data-org-unit-display="upper">ĐỘI SẢN XUẤT TRẦN VĂN LƯU</span> | Phân hệ: Số xuất/nhập đuôi VT</div>
                         <h2 class="text-xl font-bold text-slate-800">BIỂU XUẤT NHẬP TỒN KHO (XNT Vật tư)</h2>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
@@ -413,7 +455,7 @@
             <div id="tab-xnt-bddh" class="sheet-view hidden space-y-3">
                 <div class="flex flex-wrap justify-between items-end gap-4 border-b pb-3">
                     <div>
-                        <div class="text-xs font-bold text-slate-500 uppercase">Tên đơn vị: ĐỘI SẢN XUẤT TRẦN VĂN LƯU | Phân hệ: Số xuất/nhập đuôi BDĐH</div>
+                        <div class="text-xs font-bold text-slate-500 uppercase">Tên đơn vị: <span data-org-unit-display="upper">ĐỘI SẢN XUẤT TRẦN VĂN LƯU</span> | Phân hệ: Số xuất/nhập đuôi BDĐH</div>
                         <h2 class="text-xl font-bold text-slate-800">BIỂU XUẤT NHẬP TỒN KHO (XNT bồi dưỡng độc hại)</h2>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
@@ -464,7 +506,7 @@
             <div id="tab-xnt-phld" class="sheet-view hidden space-y-3">
                 <div class="flex flex-wrap justify-between items-end gap-4 border-b pb-3">
                     <div>
-                        <div class="text-xs font-bold text-slate-500 uppercase">Tên đơn vị: ĐỘI SẢN XUẤT TRẦN VĂN LƯU | Phân hệ: Số xuất/nhập đuôi PHLĐ</div>
+                        <div class="text-xs font-bold text-slate-500 uppercase">Tên đơn vị: <span data-org-unit-display="upper">ĐỘI SẢN XUẤT TRẦN VĂN LƯU</span> | Phân hệ: Số xuất/nhập đuôi PHLĐ</div>
                         <h2 class="text-xl font-bold text-slate-800">BIỂU XUẤT NHẬP TỒN KHO (XNT phòng hộ lao động)</h2>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
@@ -3221,8 +3263,8 @@
             document.getElementById('phieunhap-paper').innerHTML = `
                 <div class="flex justify-between text-sm font-bold">
                     <div>
-                        <div>CÔNG TY TNHH MTV CAO SU DẦU TIẾNG</div>
-                        <div>ĐỘI SẢN XUẤT: TRẦN VĂN LƯU</div>
+                        <div>${getOrgConfig().parentUnit}</div>
+                        <div>${formatPhieuNhapUnitLine(getOrgConfig().unitName)}</div>
                     </div>
                 </div>
                 <div class="text-center mt-4 mb-3">
@@ -3464,8 +3506,8 @@
             document.getElementById('phieuxuat-paper').innerHTML = `
                 <div class="flex justify-between text-sm font-bold">
                     <div>
-                        <div>CÔNG TY TNHH MTV CAO SU DẦU TIẾNG</div>
-                        <div>Đội sản xuất Trần Văn Lưu</div>
+                        <div>${getOrgConfig().parentUnit}</div>
+                        <div>${getOrgConfig().unitName}</div>
                     </div>
                 </div>
                 <div class="text-center mt-4 mb-3">
@@ -5052,6 +5094,290 @@
             }
         })();
 
+
+        // --- TÙY CHỈNH & LƯU TÊN ĐƠN VỊ CHỦ QUẢN / ĐƠN VỊ (TIÊU ĐỀ + PHIẾU NHẬP + PHIẾU XUẤT) ---
+        const ORG_CONFIG_STORAGE_KEY = 'TVL_ORG_CONFIG_V1';
+        const DEFAULT_ORG_CONFIG = {
+            parentUnit: 'CÔNG TY TNHH MTV CAO SU DẦU TIẾNG',
+            unitName: 'Đội sản xuất Trần Văn Lưu'
+        };
+
+        function getOrgConfig() {
+            try {
+                const raw = localStorage.getItem(ORG_CONFIG_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return {
+                        parentUnit: typeof parsed.parentUnit === 'string' && parsed.parentUnit.trim() !== ''
+                            ? parsed.parentUnit
+                            : (parsed.parentUnit === '' ? '' : DEFAULT_ORG_CONFIG.parentUnit),
+                        unitName: typeof parsed.unitName === 'string' && parsed.unitName.trim() !== ''
+                            ? parsed.unitName
+                            : (parsed.unitName === '' ? '' : DEFAULT_ORG_CONFIG.unitName)
+                    };
+                }
+            } catch (e) {}
+            return { ...DEFAULT_ORG_CONFIG };
+        }
+
+        function formatPhieuNhapUnitLine(unitName) {
+            const trimmed = (unitName || '').trim();
+            if (!trimmed) return '';
+            if (/^đội\s*sản\s*xuất\s*:/i.test(trimmed)) return trimmed.toUpperCase();
+            const m = trimmed.match(/^đội\s*sản\s*xuất\s+(.+)$/i);
+            if (m) return ('ĐỘI SẢN XUẤT: ' + m[1]).toUpperCase();
+            return trimmed.toUpperCase();
+        }
+
+        function formatShortUnitBadge(unitName) {
+            const trimmed = (unitName || '').trim();
+            if (!trimmed) return '';
+            const shortForm = trimmed
+                .replace(/^đội\s*sản\s*xuất\s*/i, 'ĐSX ')
+                .replace(/^đội\s*sx\s*/i, 'ĐSX ');
+            return shortForm.toUpperCase();
+        }
+
+        function syncOrgInputsFromStorage() {
+            const cfg = getOrgConfig();
+            const pInput = document.getElementById('cfg-parent-unit');
+            const uInput = document.getElementById('cfg-unit-name');
+            if (pInput && document.activeElement !== pInput) pInput.value = cfg.parentUnit;
+            if (uInput && document.activeElement !== uInput) uInput.value = cfg.unitName;
+        }
+
+        function applyOrgConfigToDOM(cfg) {
+            const active = cfg || getOrgConfig();
+            const shortUnit = formatShortUnitBadge(active.unitName);
+            const titleText = shortUnit
+                ? `Quản Lý Vật Tư Trực Tuyến 2026 — ${shortUnit}`
+                : 'Quản Lý Vật Tư Trực Tuyến 2026';
+            const upperTitleText = titleText.toUpperCase();
+
+            const docTitleEl = document.getElementById('page-doc-title');
+            if (docTitleEl) docTitleEl.textContent = titleText;
+            document.title = titleText;
+
+            const topHeaderTitleEl = document.getElementById('app-header-title-text');
+            if (topHeaderTitleEl) topHeaderTitleEl.textContent = upperTitleText;
+
+            const loginParentEl = document.getElementById('login-parent-unit-text');
+            if (loginParentEl) loginParentEl.textContent = (active.parentUnit || '').toUpperCase();
+
+            const loginUnitEl = document.getElementById('login-unit-text');
+            if (loginUnitEl) loginUnitEl.textContent = (active.unitName || '').toUpperCase();
+
+            document.querySelectorAll('[data-org-unit-display="upper"]').forEach(el => {
+                el.textContent = (active.unitName || '').toUpperCase();
+            });
+        }
+
+        function onOrgConfigInput() {
+            const pInput = document.getElementById('cfg-parent-unit');
+            const uInput = document.getElementById('cfg-unit-name');
+            const liveCfg = {
+                parentUnit: pInput ? pInput.value : DEFAULT_ORG_CONFIG.parentUnit,
+                unitName: uInput ? uInput.value : DEFAULT_ORG_CONFIG.unitName
+            };
+            applyOrgConfigToDOM(liveCfg);
+            if (typeof renderPhieuNhap === 'function' && document.getElementById('select-pnk')) {
+                try { renderPhieuNhap(); } catch (e) {}
+            }
+            if (typeof renderPhieuXuat === 'function' && document.getElementById('select-pxk')) {
+                try { renderPhieuXuat(); } catch (e) {}
+            }
+        }
+
+        function saveOrgConfigFromUI(showToast = true) {
+            const pInput = document.getElementById('cfg-parent-unit');
+            const uInput = document.getElementById('cfg-unit-name');
+            const nextCfg = {
+                parentUnit: pInput ? pInput.value.trim() : DEFAULT_ORG_CONFIG.parentUnit,
+                unitName: uInput ? uInput.value.trim() : DEFAULT_ORG_CONFIG.unitName
+            };
+            try {
+                localStorage.setItem(ORG_CONFIG_STORAGE_KEY, JSON.stringify(nextCfg));
+            } catch (e) {}
+            if (pInput) pInput.value = nextCfg.parentUnit;
+            if (uInput) uInput.value = nextCfg.unitName;
+            applyOrgConfigToDOM(nextCfg);
+            if (typeof renderPhieuNhap === 'function' && document.getElementById('select-pnk')) {
+                try { renderPhieuNhap(); } catch (e) {}
+            }
+            if (typeof renderPhieuXuat === 'function' && document.getElementById('select-pxk')) {
+                try { renderPhieuXuat(); } catch (e) {}
+            }
+            const statusEl = document.getElementById('org-config-status');
+            if (statusEl) {
+                statusEl.textContent = '✓ Đã lưu';
+                statusEl.classList.remove('hidden');
+                setTimeout(() => statusEl.classList.add('hidden'), 2500);
+            }
+            if (showToast && typeof showNotification === 'function') {
+                showNotification('Đã lưu cấu hình tên đơn vị chủ quản và đơn vị.', 'success');
+            }
+        }
+
+        (function initOrgConfigIntegration() {
+            syncOrgInputsFromStorage();
+            applyOrgConfigToDOM();
+
+            if (typeof renderPhieuNhap === 'function') {
+                const _origRenderPN2 = renderPhieuNhap;
+                renderPhieuNhap = function (...args) {
+                    const r = _origRenderPN2.apply(this, args);
+                    syncOrgInputsFromStorage();
+                    applyOrgConfigToDOM();
+                    return r;
+                };
+            }
+            if (typeof renderPhieuXuat === 'function') {
+                const _origRenderPX2 = renderPhieuXuat;
+                renderPhieuXuat = function (...args) {
+                    const r = _origRenderPX2.apply(this, args);
+                    syncOrgInputsFromStorage();
+                    applyOrgConfigToDOM();
+                    return r;
+                };
+            }
+            if (typeof switchTab === 'function') {
+                const _origSwitchTab2 = switchTab;
+                switchTab = function (...args) {
+                    const r = _origSwitchTab2.apply(this, args);
+                    syncOrgInputsFromStorage();
+                    applyOrgConfigToDOM();
+                    return r;
+                };
+            }
+        })();
+
     </script>
+
+        <script>
+        (function () {
+            const TITLE_YEAR_KEY = 'TVL_VT_TITLE_YEAR_V1';
+            const DEFAULT_TITLE_YEAR = '2026';
+
+            function normalizeTitleYear(val) {
+                const digits = String(val ?? '').replace(/\D/g, '').slice(0, 4);
+                const n = parseInt(digits, 10);
+                if (!n || n < 2000 || n > 2099) return DEFAULT_TITLE_YEAR;
+                return String(n);
+            }
+
+            function getSavedTitleYear() {
+                return normalizeTitleYear(localStorage.getItem(TITLE_YEAR_KEY) || DEFAULT_TITLE_YEAR);
+            }
+
+            function syncTitleYearControls(year) {
+                const y = normalizeTitleYear(year);
+                const sel = document.getElementById('cfg-title-year-select');
+                const inp = document.getElementById('cfg-title-year-custom');
+                if (!sel || !inp) return;
+                const exists = Array.from(sel.options).some(o => o.value === y);
+                if (exists) {
+                    sel.value = y;
+                    inp.classList.add('hidden');
+                    inp.value = y;
+                } else {
+                    sel.value = 'custom';
+                    inp.classList.remove('hidden');
+                    inp.value = y;
+                }
+            }
+
+            window.updateTitlesForYear = function (year) {
+                const y = normalizeTitleYear(year);
+                localStorage.setItem(TITLE_YEAR_KEY, y);
+                syncTitleYearControls(y);
+
+                const unitName = (document.getElementById('cfg-unit-name')?.value || 'Đội SX Trần Văn Lưu').trim();
+
+                document.title = `Quản Lý Vật Tư Trực Tuyến ${y} — ${unitName}`;
+                const docTitleEl = document.getElementById('page-doc-title');
+                if (docTitleEl) {
+                    docTitleEl.textContent = `Quản Lý Vật Tư Trực Tuyến ${y} — ${unitName}`;
+                }
+
+                const loginTitle = document.getElementById('login-title-text');
+                if (loginTitle) {
+                    loginTitle.textContent = `Hệ Thống Quản Lý Vật Tư ${y}`;
+                }
+
+                const headerTitle = document.getElementById('app-header-title-text');
+                if (headerTitle) {
+                    const currentHeaderText = headerTitle.textContent || '';
+                    if (/\b20\d{2}\b/.test(currentHeaderText)) {
+                        headerTitle.textContent = currentHeaderText.replace(/\b20\d{2}\b/g, y);
+                    } else {
+                        headerTitle.textContent = `QUẢN LÝ VẬT TƯ TRỰC TUYẾN ${y} — ${unitName.toUpperCase()}`;
+                    }
+                }
+
+                const headingSelector = 'h1, h2, h3, h4, .report-title, .print-title, .modal-title, thead th';
+                document.querySelectorAll(headingSelector).forEach(el => {
+                    if (el.id === 'login-title-text' || el.id === 'app-header-title-text') return;
+                    if (el.querySelector('input, select, textarea, button')) return;
+                    if (/\b20\d{2}\b/.test(el.textContent)) {
+                        el.textContent = el.textContent.replace(/\b20\d{2}\b/g, y);
+                    }
+                });
+            };
+
+            window.onTitleYearSelectChange = function (val) {
+                const inp = document.getElementById('cfg-title-year-custom');
+                if (val === 'custom') {
+                    if (inp) {
+                        inp.classList.remove('hidden');
+                        inp.value = getSavedTitleYear();
+                        inp.focus();
+                        inp.select();
+                    }
+                } else {
+                    if (inp) inp.classList.add('hidden');
+                    window.updateTitlesForYear(val);
+                }
+            };
+
+            window.onTitleYearCustomInput = function (val) {
+                const inp = document.getElementById('cfg-title-year-custom');
+                const cleaned = String(val ?? '').replace(/\D/g, '').slice(0, 4);
+                if (inp && inp.value !== cleaned) inp.value = cleaned;
+                if (cleaned.length === 4) {
+                    window.updateTitlesForYear(cleaned);
+                }
+            };
+
+            window.applyTitleYearFromUI = function () {
+                const sel = document.getElementById('cfg-title-year-select');
+                const inp = document.getElementById('cfg-title-year-custom');
+                const chosen = (sel && sel.value === 'custom' && inp) ? inp.value : (sel ? sel.value : DEFAULT_TITLE_YEAR);
+                window.updateTitlesForYear(chosen);
+            };
+
+            function initTitleYear() {
+                window.updateTitlesForYear(getSavedTitleYear());
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initTitleYear);
+            } else {
+                initTitleYear();
+            }
+
+            // Re-apply on org updates or view/tab switches if headings re-render
+            ['applyOrgConfigToDOM', 'switchTab', 'renderAll'].forEach(fnName => {
+                if (typeof window[fnName] === 'function') {
+                    const orig = window[fnName];
+                    window[fnName] = function (...args) {
+                        const res = orig.apply(this, args);
+                        window.updateTitlesForYear(getSavedTitleYear());
+                        return res;
+                    };
+                }
+            });
+        })();
+        </script>
+
 </body>
 </html>
