@@ -418,6 +418,7 @@
                             <span class="font-semibold text-emerald-900">Đến ngày:</span>
                             <input type="date" id="to-date-xnt" onchange="renderXNT()" class="px-1.5 py-0.5 border border-slate-300 rounded bg-white text-xs text-slate-800 outline-none focus:border-emerald-600">
                             <button type="button" onclick="resetXntDateRange('from-date-xnt', 'to-date-xnt', () => renderXNT())" title="Xóa lọc ngày" class="px-1.5 py-0.5 rounded bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold cursor-pointer">↺</button>
+                            <span id="label-tondau-period-xnt" class="text-[11px] font-bold text-blue-800 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">Tồn đầu năm</span>
                         </div>
                         <input type="text" id="search-xnt" oninput="debouncedRenderXNT()" placeholder="🔍 Lọc theo DMVT hoặc Tên hàng..." class="px-3 py-1.5 border rounded text-sm w-60 focus:ring-2 focus:ring-emerald-600 outline-none">
                         <button type="button" onclick="openAddXntMaterialModal('VT', 'xntVt', 'XNT Vật tư')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-semibold cursor-pointer">+ Thêm vật tư</button>
@@ -469,6 +470,7 @@
                             <span class="font-semibold text-emerald-900">Đến ngày:</span>
                             <input type="date" id="to-date-xnt-bddh" onchange="renderXNTBySuffix('BDĐH', 'tbody-xnt-bddh', 'search-xnt-bddh', 'filter-nonzero-bddh', 'xntBddh')" class="px-1.5 py-0.5 border border-slate-300 rounded bg-white text-xs text-slate-800 outline-none focus:border-emerald-600">
                             <button type="button" onclick="resetXntDateRange('from-date-xnt-bddh', 'to-date-xnt-bddh', () => renderXNTBySuffix('BDĐH', 'tbody-xnt-bddh', 'search-xnt-bddh', 'filter-nonzero-bddh', 'xntBddh'))" title="Xóa lọc ngày" class="px-1.5 py-0.5 rounded bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold cursor-pointer">↺</button>
+                            <span id="label-tondau-period-xnt-bddh" class="text-[11px] font-bold text-blue-800 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">Tồn đầu năm</span>
                         </div>
                         <input type="text" id="search-xnt-bddh" oninput="debouncedRenderXNTBddh()" placeholder="🔍 Lọc theo DMVT hoặc Tên hàng..." class="px-3 py-1.5 border rounded text-sm w-64 focus:ring-2 focus:ring-emerald-600 outline-none">
                         <button type="button" onclick="openAddXntMaterialModal('BDĐH', 'xntBddh', 'XNT bồi dưỡng độc hại')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-semibold cursor-pointer">+ Thêm vật tư</button>
@@ -520,6 +522,7 @@
                             <span class="font-semibold text-emerald-900">Đến ngày:</span>
                             <input type="date" id="to-date-xnt-phld" onchange="renderXNTBySuffix('PHLĐ', 'tbody-xnt-phld', 'search-xnt-phld', 'filter-nonzero-phld', 'xntPhld')" class="px-1.5 py-0.5 border border-slate-300 rounded bg-white text-xs text-slate-800 outline-none focus:border-emerald-600">
                             <button type="button" onclick="resetXntDateRange('from-date-xnt-phld', 'to-date-xnt-phld', () => renderXNTBySuffix('PHLĐ', 'tbody-xnt-phld', 'search-xnt-phld', 'filter-nonzero-phld', 'xntPhld'))" title="Xóa lọc ngày" class="px-1.5 py-0.5 rounded bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold cursor-pointer">↺</button>
+                            <span id="label-tondau-period-xnt-phld" class="text-[11px] font-bold text-blue-800 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">Tồn đầu năm</span>
                         </div>
                         <input type="text" id="search-xnt-phld" oninput="debouncedRenderXNTPhld()" placeholder="🔍 Lọc theo DMVT hoặc Tên hàng..." class="px-3 py-1.5 border rounded text-sm w-64 focus:ring-2 focus:ring-emerald-600 outline-none">
                         <button type="button" onclick="openAddXntMaterialModal('PHLĐ', 'xntPhld', 'XNT phòng hộ lao động')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded text-xs font-semibold cursor-pointer">+ Thêm vật tư</button>
@@ -2519,6 +2522,19 @@
             return true;
         }
 
+        function updateXntOpeningLabel(labelId, fromDate) {
+            const el = document.getElementById(labelId);
+            if (!el) return;
+            const normalized = fromDate ? normalizeSheetDate(fromDate) : '';
+            if (normalized) {
+                el.textContent = `Tồn đầu kỳ đến ${fmtDateVN(normalized)}`;
+                el.className = 'text-[11px] font-bold text-emerald-900 bg-emerald-100 px-2 py-0.5 rounded border border-emerald-300';
+            } else {
+                el.textContent = 'Tồn đầu năm';
+                el.className = 'text-[11px] font-bold text-blue-800 bg-blue-50 px-2 py-0.5 rounded border border-blue-200';
+            }
+        }
+
         function resetXntDateRange(fromId, toId, callback) {
             const fEl = document.getElementById(fromId);
             const tEl = document.getElementById(toId);
@@ -2567,8 +2583,36 @@
 
             const fromDate = dateRange && dateRange.fromDate ? normalizeSheetDate(dateRange.fromDate) : '';
             const toDate = dateRange && dateRange.toDate ? normalizeSheetDate(dateRange.toDate) : '';
-            const hasDateFilter = Boolean(fromDate || toDate);
 
+            // 1. Phát sinh TRƯỚC ngày bắt đầu kỳ (d < fromDate) để tính Tồn đầu kỳ mang sang
+            const preNhapByTen = {}, preNhapByMa = {};
+            const preXuatByTen = {}, preXuatByMa = {};
+
+            if (fromDate) {
+                db.nhap.forEach(row => {
+                    if (!hasDocSuffix(row.pnk, targetSuffix)) return;
+                    const d = normalizeSheetDate(row.ngay);
+                    if (!d || d >= fromDate) return;
+                    const mat = lookupMaterialByMa(row.ma);
+                    const ten = mat ? mat.ten : row.ten;
+                    const sl = Number(row.sl) || 0;
+                    if (ten) preNhapByTen[ten] = (preNhapByTen[ten] || 0) + sl;
+                    if (row.ma) preNhapByMa[String(row.ma).trim()] = (preNhapByMa[String(row.ma).trim()] || 0) + sl;
+                });
+
+                db.xuat.forEach(row => {
+                    if (!hasDocSuffix(row.pxk, targetSuffix)) return;
+                    const d = normalizeSheetDate(row.ngay);
+                    if (!d || d >= fromDate) return;
+                    const mat = lookupMaterialByMa(row.ma);
+                    const ten = mat ? mat.ten : row.ten;
+                    const sl = Number(row.sl) || 0;
+                    if (ten) preXuatByTen[ten] = (preXuatByTen[ten] || 0) + sl;
+                    if (row.ma) preXuatByMa[String(row.ma).trim()] = (preXuatByMa[String(row.ma).trim()] || 0) + sl;
+                });
+            }
+
+            // 2. Phát sinh TRONG kỳ (fromDate <= d <= toDate)
             const filteredNhap = db.nhap.filter(r => hasDocSuffix(r.pnk, targetSuffix) && isDateInRange(r.ngay, fromDate, toDate));
             const filteredXuat = db.xuat.filter(r => hasDocSuffix(r.pxk, targetSuffix) && isDateInRange(r.ngay, fromDate, toDate));
 
@@ -2609,9 +2653,17 @@
 
                 seenKeys.add(key);
 
-                const tongNhap = nhapByMa[maTrim] !== undefined ? nhapByMa[maTrim] : (nhapByTen[item.ten] || 0);
-                const tongXuat = xuatByMa[maTrim] !== undefined ? xuatByMa[maTrim] : (xuatByTen[item.ten] || 0);
-                const tonDau = lookupTonDauFromSheet(item.ma, item.ten);
+                const tonDauNam = lookupTonDauFromSheet(item.ma, item.ten);
+                const preNhap = fromDate
+                    ? (maTrim && preNhapByMa[maTrim] !== undefined ? preNhapByMa[maTrim] : (preNhapByTen[item.ten] || 0))
+                    : 0;
+                const preXuat = fromDate
+                    ? (maTrim && preXuatByMa[maTrim] !== undefined ? preXuatByMa[maTrim] : (preXuatByTen[item.ten] || 0))
+                    : 0;
+
+                const tonDau = Math.round((tonDauNam + preNhap - preXuat) * 10000) / 10000;
+                const tongNhap = maTrim && nhapByMa[maTrim] !== undefined ? nhapByMa[maTrim] : (nhapByTen[item.ten] || 0);
+                const tongXuat = maTrim && xuatByMa[maTrim] !== undefined ? xuatByMa[maTrim] : (xuatByTen[item.ten] || 0);
                 const tonCuoi = Math.round((tonDau + tongNhap - tongXuat) * 10000) / 10000;
                 const storeKey = isMainVT ? maTrim : `${bucketKey}::${maTrim || tenTrim}`;
 
@@ -2638,9 +2690,17 @@
                 if ((!maTrim && !tenTrim) || seenKeys.has(key) || hiddenKeys.has(pKey)) return;
                 seenKeys.add(key);
 
-                const tongNhap = nhapByMa[maTrim] !== undefined ? nhapByMa[maTrim] : (nhapByTen[tenTrim] || 0);
-                const tongXuat = xuatByMa[maTrim] !== undefined ? xuatByMa[maTrim] : (xuatByTen[tenTrim] || 0);
-                const tonDau = lookupTonDauFromSheet(item.ma, item.ten);
+                const tonDauNam = lookupTonDauFromSheet(item.ma, item.ten);
+                const preNhap = fromDate
+                    ? (maTrim && preNhapByMa[maTrim] !== undefined ? preNhapByMa[maTrim] : (preNhapByTen[tenTrim] || 0))
+                    : 0;
+                const preXuat = fromDate
+                    ? (maTrim && preXuatByMa[maTrim] !== undefined ? preXuatByMa[maTrim] : (preXuatByTen[tenTrim] || 0))
+                    : 0;
+
+                const tonDau = Math.round((tonDauNam + preNhap - preXuat) * 10000) / 10000;
+                const tongNhap = maTrim && nhapByMa[maTrim] !== undefined ? nhapByMa[maTrim] : (nhapByTen[tenTrim] || 0);
+                const tongXuat = maTrim && xuatByMa[maTrim] !== undefined ? xuatByMa[maTrim] : (xuatByTen[tenTrim] || 0);
                 const tonCuoi = Math.round((tonDau + tongNhap - tongXuat) * 10000) / 10000;
                 const storeKey = isMainVT ? maTrim : `${bucketKey}::${maTrim || tenTrim}`;
 
@@ -2845,6 +2905,7 @@
                 fromDate: document.getElementById('from-date-xnt')?.value || '',
                 toDate: document.getElementById('to-date-xnt')?.value || ''
             };
+            updateXntOpeningLabel('label-tondau-period-xnt', xntDateRange.fromDate);
             const rows = computeXNTData(xntDateRange);
             const tbody = document.getElementById('tbody-xnt');
             tbody.innerHTML = '';
@@ -2893,6 +2954,12 @@
                 fromDate: document.getElementById(suffixDateIds.fromId)?.value || '',
                 toDate: document.getElementById(suffixDateIds.toId)?.value || ''
             };
+            const suffixLabelId = bucketKey === 'xntBddh'
+                ? 'label-tondau-period-xnt-bddh'
+                : bucketKey === 'xntPhld'
+                    ? 'label-tondau-period-xnt-phld'
+                    : 'label-tondau-period-xnt';
+            updateXntOpeningLabel(suffixLabelId, suffixDateRange.fromDate);
             const rows = computeXNTBySuffix(suffix, bucketKey, suffixDateRange);
             tbody.innerHTML = '';
             const isAdmin = isCurrentUserAdmin();
